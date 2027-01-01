@@ -1,0 +1,5 @@
+{
+  "files.associations": { "**/web/plantillas/**/*.html": "gotmpl" },
+  "gopls": { "ui.semanticTokens": true },
+  "files.exclude": { "**/*.exe": true }
+}

@@ -1,0 +1,1 @@
+{{define "contenido"}}<h1>{{.T}}</h1><form method="post" action="/mi-clave" class="ficha estrecha"><label class="campo"><span>Contraseña actual</span><input name="actual" type="password" autocomplete="current-password" required></label>{{campo "clave" "Contraseña nueva (mínimo 10 caracteres)" "password*" ""}}<button class="pri">Cambiar contraseña</button></form>{{end}}

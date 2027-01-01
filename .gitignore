@@ -1,0 +1,48 @@
+# Lista de lo que NUNCA debe subirse a GitHub.
+
+# Datos reales o de ejemplo, copias de seguridad y restauraciones
+/datos/
+/datos-*/
+*.db
+*.db-*
+*.db.v*
+/copias/
+protectora-*.zip
+*.zip.parcial
+
+# Certificados, claves y contraseñas
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+ACCESO*.txt
+
+# Configuración de tu ordenador (se publica solo la plantilla .ejemplo)
+/scripts/configuracion.psd1
+
+# Registros y programas compilados: llevan dentro rutas y nombres de tu equipo
+*.log
+*.exe
+*.exe~
+*.test
+*.out
+/dist/
+
+# Documentos de trabajo: pueden llevar autor, comentarios y datos personales
+*.docx
+*.xlsx
+*.pdf
+
+# Restos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+/.claude/
+/.vscode/*
+!/.vscode/launch.json
+!/.vscode/tasks.json
+!/.vscode/settings.json
+!/.vscode/extensions.json

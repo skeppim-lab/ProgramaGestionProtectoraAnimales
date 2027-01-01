@@ -1,0 +1,13 @@
+{{define "contenido"}}{{$f := .F}}<div class="titulo"><h1>Animales</h1><a class="boton pri" href="/animales/nuevo">Registrar ingreso</a></div>
+<form class="filtros"><label class="campo"><span>Nombre, chip o color</span><input name="q" type="search" value="{{$f.q}}"></label>
+<label class="campo"><span>Especie</span><select name="especie"><option value="">Todas</option>{{opciones "especie" $f.especie}}</select></label>
+<label class="campo"><span>Estado</span><select name="estado"><option value="">En la protectora</option>{{opciones "estado" $f.estado}}<option value="todos"{{if eq $f.estado "todos"}} selected{{end}}>Todos, con salidas</option></select></label>
+<label class="campo"><span>Sexo</span><select name="sexo"><option value="">Cualquiera</option>{{opciones "sexo" $f.sexo}}</select></label>
+<label class="campo"><span>Edad</span><select name="edad"><option value="">Cualquiera</option>{{opciones "edad" $f.edad}}</select></label>
+<label class="campo"><span>Tamaño</span><select name="tamano"><option value="">Cualquiera</option>{{opciones "tamano" $f.tamano}}</select></label>
+<label class="campo"><span>Raza</span><input name="raza" value="{{$f.raza}}"></label>
+<label class="campo"><span>Convive con</span><select name="ambito"><option value="">Sin filtrar</option>{{opciones "ambito" $f.ambito}}</select></label>
+<label class="campo"><span>Espacio</span><select name="espacio"><option value="">Todos</option>{{range .Espacios}}<option value="{{.id}}"{{if igual .id $f.espacio}} selected{{end}}>{{.codigo}} {{.nombre}}</option>{{end}}</select></label>
+<button>Filtrar</button><a href="/animales">Quitar filtros</a></form>
+<p>{{len .Filas}} animales{{if .Mas}}. Hay más: afina los filtros{{end}}</p>
+<ul class="galeria">{{range .Filas}}<li class="z-{{.especie}}"><a href="/animales/{{.id}}">{{template "foto" .}}<strong>{{.nombre}}</strong></a><span>{{edad .nacimiento}}{{if ne .sexo "desconocido"}}, {{et "sexo" .sexo}}{{end}}{{if .raza}}<br>{{.raza}}{{end}}</span>{{template "estado" .estado}}<span>{{if .espacio}}{{.espacio}}{{if .jaula}}, jaula {{.jaula}}{{end}}{{else if not .salida}}<b class="rojo">Sin ubicación</b>{{end}}</span>{{if $f.ambito}}<small>{{.compat}}</small>{{end}}</li>{{else}}<li class="vacio">Ningún animal coincide. Quita algún filtro o registra un ingreso.</li>{{end}}</ul>{{end}}
