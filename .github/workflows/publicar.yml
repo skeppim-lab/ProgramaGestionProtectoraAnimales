@@ -1,0 +1,23 @@
+# Al subir una etiqueta como v1.1.0 crea el programa y lo deja en «Releases»,
+# listo para que lo descargue quien no programa.
+name: Publicar versión
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go test ./...
+      - run: .\scripts\empaquetar.ps1
+        shell: pwsh
+      - run: gh release create $env:GITHUB_REF_NAME dist/Protectora-windows.zip dist/Protectora-windows.zip.sha256 --verify-tag --title "Protectora $env:GITHUB_REF_NAME" --notes "Descarga Protectora-windows.zip, descomprímelo y sigue el README. Los cambios están en CHANGELOG.md."
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
